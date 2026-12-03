@@ -10,6 +10,17 @@ The confirmed workaround is to launch the J-Link GDB server independently of STM
 
 **Recommended solution:** Automatically launch the external GDB server using Windows Task Scheduler and a CubeIDE pre-build command. This has been verified by programming a blank NUCLEO-G491RE and confirming that the firmware runs afterward without a manual reset.
 
+## Prerequisites
+
+Before configuring the workaround:
+
+- Install STM32CubeIDE 2.3.0.
+- Download and install the [SEGGER J-Link Software and Documentation Pack](https://www.segger.com/downloads/jlink/) for Windows.
+- Connect your SEGGER J-Link probe to the target and ensure that the probe is recognized by Windows.
+- Ensure that Windows Task Scheduler is available and that you can create a scheduled task.
+
+The standalone SEGGER installation is recommended as part of the setup. The confirmed workaround below uses `JLinkGDBServerCL.exe` bundled with STM32CubeIDE 2.3.0 (V9.78); a separate SEGGER installation has not been independently established as necessary. If you use the standalone GDB server instead, adjust the executable path in the commands accordingly and keep its matching DLLs together. That alternative executable has not been verified in this test.
+
 ## Tested environment
 
 | Component | Version / Model |
